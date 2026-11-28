@@ -4,7 +4,7 @@
 
 为什么需要它
 ------------
-2026-10-15 / 10-16，贴吧仓库（tiebaSignIn）连续两天零运行。根因不在代码：
+2026-10-15 / 10-16，贴吧仓库（tieba-signin）连续两天零运行。根因不在代码：
 该仓库是从别人仓库 Fork 来的，GitHub 会周期性清理 Fork 仓库上的工作流
 以节省算力。被清理后 ——
   · 定时任务不跑
@@ -65,11 +65,11 @@ MAX_GAP_HOURS = 32
 # 多源兜底：任一源可达即可，避免 CDN / 单点网络抖动造成误报或漏报。
 TIEBA_STATUS_SOURCES = [
     # 1) GitHub Contents API（最权威，public 仓库匿名可读）
-    f"https://api.github.com/repos/{OWNER}/tiebaSignIn/contents/cache/signin-status.json?ref=master",
+    f"https://api.github.com/repos/{OWNER}/tieba-signin/contents/cache/signin-status.json?ref=master",
     # 2) raw 直链
-    f"https://raw.githubusercontent.com/{OWNER}/tiebaSignIn/master/cache/signin-status.json",
+    f"https://raw.githubusercontent.com/{OWNER}/tieba-signin/master/cache/signin-status.json",
     # 3) jsDelivr CDN 镜像
-    f"https://cdn.jsdelivr.net/gh/{OWNER}/tiebaSignIn@master/cache/signin-status.json",
+    f"https://cdn.jsdelivr.net/gh/{OWNER}/tieba-signin@master/cache/signin-status.json",
 ]
 
 # 借助运行记录核验的仓库：(仓库名, 显示名)
@@ -245,7 +245,7 @@ def build_body(issues, notes, stamp: str, today: str) -> str:
         "     本判据已容忍最长 32 小时，触发告警说明至少漏了一整天，需处理。",
         "  3. 凭据失效 —— 检查该仓库 Secrets（贴吧 BDUSS/PTOKEN；米游社/森空岛 Cookie）。",
         "",
-        f"贴吧仓库：https://github.com/{OWNER}/tiebaSignIn/actions",
+        f"贴吧仓库：https://github.com/{OWNER}/tieba-signin/actions",
         f"米游社仓库：https://github.com/{OWNER}/miyoushe_qiandao/actions",
         f"森空岛仓库：https://github.com/{OWNER}/skland-checkin/actions",
         "",
